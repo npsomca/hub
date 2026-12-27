@@ -46,7 +46,13 @@ body {
   box-shadow: 0 12px 32px rgba(16, 42, 67, 0.08);
   text-align: center;
 }
-.auth-logo { height: 48px; object-fit: contain; margin-bottom: 16px; }
+.auth-logo {
+  height: auto;
+  width: 240px;      /* tăng to hơn cho cân đối với khung đăng nhập */
+  max-width: 85%;    /* không bị tràn khi mở trên điện thoại */
+  object-fit: contain;
+  margin-bottom: 18px;
+}
 .auth-card h2 { color: var(--navy); font-size: 22px; margin-bottom: 6px; }
 .auth-subtitle { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
 .form-group { text-align: left; margin-bottom: 16px; }
