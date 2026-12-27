@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinanceSmart Hub - Trung tâm phân hệ</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- MÀN HÌNH ĐĂNG NHẬP -->
+  <div id="login-screen" class="auth-wrapper hidden">
+    <div class="auth-card">
+      <img src="logo.png" alt="FinanceSmart" class="auth-logo" />
+      <h2>Đăng nhập FinanceSmart Hub</h2>
+      <p class="auth-subtitle">Truy cập toàn bộ phân hệ tài chính của doanh nghiệp bạn</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Email công ty</label>
+          <input type="email" id="email" placeholder="name@company.com" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Mật khẩu</label>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+        <div id="login-error" class="error-msg hidden"></div>
+        <button type="submit" class="btn-primary full-width" id="btn-login">Đăng nhập</button>
+      </form>
+      <div class="auth-footer">
+        Cần hỗ trợ? <a href="mailto:support@financesmart-money.com">support@financesmart-money.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- GIAO DIỆN CHÍNH (HUB) -->
+  <div id="hub-screen" class="hub-wrapper hidden">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <img src="logo.png" alt="FinanceSmart" class="brand-logo" />
+        <div class="brand-divider"></div>
+        <div class="brand-tag">
+          <strong>HUB</strong>
+          <span>TRUNG TÂM PHÂN HỆ</span>
+        </div>
+        <nav class="topnav">
+          <a href="#" class="active">Trang chủ</a>
+          <a href="#footer-support">Hỗ trợ 24/7</a>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <select id="lang-select" class="lang-select" title="Ngôn ngữ">
+          <option value="vi">🇻🇳 VI</option>
+          <option value="en">🇺🇸 EN</option>
+        </select>
+
+        <div class="user-badge">
+          <div class="avatar" id="user-avatar">FS</div>
+          <div class="user-info">
+            <strong id="header-company-name">Đang tải...</strong>
+            <span id="header-user-email">Quản trị viên</span>
+          </div>
+        </div>
+
+        <button id="btn-logout" class="btn-logout">Đăng xuất</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+      <!-- Hero Banner -->
+      <section class="hero-banner">
+        <div class="hero-left">
+          <h1>Chào mừng trở lại, <span id="banner-company-name">Doanh nghiệp</span> 👋</h1>
+          <div class="hero-meta">
+            <span>Hệ sinh thái FinanceSmart • Đã kích hoạt <strong id="active-count">0</strong> / 6 phân hệ</span>
+            <div class="progress-wrap">
+              <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+              </div>
+              <span class="progress-pct" id="progress-pct">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="plan-pill">
+            Mã KH: <strong id="company-code">FS-0001</strong> • Gói: <strong id="company-plan">Enterprise</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grid 6 Phân hệ -->
+      <section class="modules-grid" id="modules-grid">
+        <!-- JS render tự động tại đây -->
+      </section>
+    </main>
+
+    <!-- Footer Support Banner -->
+    <footer class="footer-banner" id="footer-support">
+      <div class="footer-inner">
+        <div class="footer-cta-text">
+          <h3>Bạn muốn mở rộng quy mô doanh nghiệp?</h3>
+          <p>Nâng cấp thêm phân hệ ngay hôm nay để đồng bộ dữ liệu toàn diện.</p>
+        </div>
+        <div class="footer-contacts">
+          <span>📞 Hotline/Zalo: <strong>0877 787 6441</strong></span>
+          <span>✉️ Email: <strong>support@financesmart-money.com</strong></span>
+        </div>
+        <button class="btn-cta" onclick="openUpgradeModal('Mở rộng gói FinanceSmart')">YÊU CẦU TƯ VẤN NGAY 🚀</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL LIÊN HỆ NÂNG CẤP -->
+  <div id="upgrade-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeUpgradeModal()">&times;</button>
+      <div class="modal-icon">🔒</div>
+      <h3 id="modal-module-name">Kích hoạt phân hệ</h3>
+      <p id="modal-module-desc">Doanh nghiệp của bạn chưa kích hoạt phân hệ này. Vui lòng liên hệ đội ngũ FinanceSmart để được tư vấn và mở quyền truy cập.</p>
+      <div class="modal-contact-card">
+        <div><strong>Hotline / Zalo:</strong> <a href="tel:08777876441">0877 787 6441</a></div>
+        <div><strong>Email hỗ trợ:</strong> <a href="mailto:support@financesmart-money.com">support@financesmart-money.com</a></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeUpgradeModal()">Đóng</button>
+        <a href="https://zalo.me/08777876441" target="_blank" class="btn-primary">Chat Zalo Tư Vấn</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
