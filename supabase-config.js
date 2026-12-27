@@ -6,11 +6,11 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_
 
 // Đường dẫn thực tế của từng phân hệ (cập nhật khi gắn domain riêng)
 const MODULE_URLS = {
-  arsmart: 'https://arsmart-money.vercel.app',
-  apsmart: 'https://apsmart.vercel.app',
-  customersmart: 'https://customersmart.vercel.app',
-  inventorysmart: 'https://inventorysmart.vercel.app',
-  rebatesmart: 'https://rebatesmart.vercel.app',
-  legalsmart: 'https://legalsmart.vercel.app',
-  garasmart: 'https://garasmart.vercel.app'
+  arsmart: 'https://ar.financesmart-money.com',
+  apsmart: 'https://ap.financesmart-money.com',
+  customersmart: 'https://customer.financesmart-money.com',
+  inventorysmart: 'https://inventory.financesmart-money.com',
+  rebatesmart: 'https://rebate.financesmart-money.com',
+  legalsmart: 'https://legal.financesmart-money.com',
+  garasmart: 'https://gara.financesmart-money.com'
 };
