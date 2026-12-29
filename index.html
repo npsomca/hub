@@ -10,26 +10,68 @@
 </head>
 <body>
 
-  <!-- MÀN HÌNH ĐĂNG NHẬP -->
-  <div id="login-screen" class="auth-wrapper hidden">
-    <div class="auth-card">
-      <img src="logo.png" alt="FinanceSmart" class="auth-logo" />
-      <h2>Đăng nhập FinanceSmart Hub</h2>
-      <p class="auth-subtitle">Truy cập toàn bộ phân hệ tài chính của doanh nghiệp bạn</p>
-      <form id="login-form">
-        <div class="form-group">
-          <label for="email">Email công ty</label>
-          <input type="email" id="email" placeholder="name@company.com" required />
+    <!-- MÀN HÌNH ĐĂNG NHẬP (SPLIT-SCREEN) -->
+  <div id="login-screen" class="auth-split hidden">
+    <!-- Cột trái: Thương hiệu & Giá trị -->
+    <div class="auth-brand-panel">
+      <div class="brand-panel-inner">
+        <div class="brand-pill">✨ FinanceSmart Ecosystem</div>
+        <h1>Bảo vệ dòng tiền.<br/>Chủ động thu hồi công nợ.</h1>
+        <p class="brand-lead">
+          Nền tảng quản trị tài chính &amp; pháp lý B2B tinh gọn dành cho doanh nghiệp vừa và nhỏ.
+        </p>
+
+        <div class="brand-highlights">
+          <div class="hl-item">
+            <span class="hl-icon">📈</span>
+            <div>
+              <strong>ARSmart — Kiểm soát tuổi nợ</strong>
+              <span>Aging report trực quan, phát hiện sớm rủi ro chiếm dụng vốn.</span>
+            </div>
+          </div>
+          <div class="hl-item">
+            <span class="hl-icon">⚖️</span>
+            <div>
+              <strong>LegalSmart — Chốt chặn pháp lý</strong>
+              <span>Theo dõi chứng từ khởi kiện, sơ thẩm, phúc thẩm &amp; thi hành án.</span>
+            </div>
+          </div>
+          <div class="hl-item">
+            <span class="hl-icon">🔐</span>
+            <div>
+              <strong>Đăng nhập 1 lần (SSO)</strong>
+              <span>Mở khóa toàn bộ phân hệ đã kích hoạt chỉ với một tài khoản.</span>
+            </div>
+          </div>
         </div>
-        <div class="form-group">
-          <label for="password">Mật khẩu</label>
-          <input type="password" id="password" placeholder="••••••••" required />
+
+        <div class="brand-panel-footer">
+          © 2026 FinanceSmart • Hotline/Zalo: <strong>0877 787 6441</strong>
         </div>
-        <div id="login-error" class="error-msg hidden"></div>
-        <button type="submit" class="btn-primary full-width" id="btn-login">Đăng nhập</button>
-      </form>
-      <div class="auth-footer">
-        Cần hỗ trợ? <a href="mailto:support@financesmart-money.com">support@financesmart-money.com</a>
+      </div>
+    </div>
+
+    <!-- Cột phải: Form đăng nhập -->
+    <div class="auth-form-panel">
+      <div class="auth-card">
+        <img src="logo.png" alt="FinanceSmart" class="auth-logo" />
+        <h2>Đăng nhập FinanceSmart Hub</h2>
+        <p class="auth-subtitle">Truy cập toàn bộ phân hệ tài chính của doanh nghiệp bạn</p>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="email">Email công ty</label>
+            <input type="email" id="email" placeholder="name@company.com" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Mật khẩu</label>
+            <input type="password" id="password" placeholder="••••••••" required />
+          </div>
+          <div id="login-error" class="error-msg hidden"></div>
+          <button type="submit" class="btn-primary full-width" id="btn-login">Đăng nhập</button>
+        </form>
+        <div class="auth-footer">
+          Cần hỗ trợ? <a href="mailto:support@financesmart-money.com">support@financesmart-money.com</a>
+        </div>
       </div>
     </div>
   </div>
