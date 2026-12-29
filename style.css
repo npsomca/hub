@@ -126,7 +126,7 @@ body {
   z-index: 50;
 }
 .topbar-left { display: flex; align-items: center; gap: 18px; }
-.brand-logo { height: 34px; object-fit: contain; }
+.brand-logo {height: auto;width: 170px;max-height: 48px;object-fit: contain;}
 .brand-divider { width: 1px; height: 28px; background: var(--border); }
 .brand-tag { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-tag strong { font-size: 13px; color: var(--navy); letter-spacing: 0.5px; }
