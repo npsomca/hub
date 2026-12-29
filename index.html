@@ -10,14 +10,14 @@
 </head>
 <body>
 
-    <!-- MÀN HÌNH ĐĂNG NHẬP (SPLIT-SCREEN) -->
+  <!-- MÀN HÌNH ĐĂNG NHẬP (SPLIT-SCREEN) -->
   <div id="login-screen" class="auth-split hidden">
     <!-- Cột trái: Thương hiệu & Giá trị -->
     <div class="auth-brand-panel">
       <div class="brand-panel-inner">
         <div class="brand-pill">✨ FinanceSmart Ecosystem</div>
-        <h1>Bảo vệ dòng tiền.<br/>Chủ động thu hồi công nợ.</h1>
-        <p class="brand-lead">
+        <h1 data-i18n="loginHeroTitle">Bảo vệ dòng tiền.<br/>Chủ động thu hồi công nợ.</h1>
+        <p class="brand-lead" data-i18n="loginHeroLead">
           Nền tảng quản trị tài chính &amp; pháp lý B2B tinh gọn dành cho doanh nghiệp vừa và nhỏ.
         </p>
 
@@ -25,22 +25,22 @@
           <div class="hl-item">
             <span class="hl-icon">📈</span>
             <div>
-              <strong>ARSmart — Kiểm soát tuổi nợ</strong>
-              <span>Aging report trực quan, phát hiện sớm rủi ro chiếm dụng vốn.</span>
+              <strong data-i18n="hl1Title">ARSmart — Kiểm soát tuổi nợ</strong>
+              <span data-i18n="hl1Desc">Aging report trực quan, phát hiện sớm rủi ro chiếm dụng vốn.</span>
             </div>
           </div>
           <div class="hl-item">
             <span class="hl-icon">⚖️</span>
             <div>
-              <strong>LegalSmart — Chốt chặn pháp lý</strong>
-              <span>Theo dõi chứng từ khởi kiện, sơ thẩm, phúc thẩm &amp; thi hành án.</span>
+              <strong data-i18n="hl2Title">LegalSmart — Chốt chặn pháp lý</strong>
+              <span data-i18n="hl2Desc">Theo dõi chứng từ khởi kiện, sơ thẩm, phúc thẩm &amp; thi hành án.</span>
             </div>
           </div>
           <div class="hl-item">
             <span class="hl-icon">🔐</span>
             <div>
-              <strong>Đăng nhập 1 lần (SSO)</strong>
-              <span>Mở khóa toàn bộ phân hệ đã kích hoạt chỉ với một tài khoản.</span>
+              <strong data-i18n="hl3Title">Đăng nhập 1 lần (SSO)</strong>
+              <span data-i18n="hl3Desc">Mở khóa toàn bộ phân hệ đã kích hoạt chỉ với một tài khoản.</span>
             </div>
           </div>
         </div>
@@ -55,22 +55,22 @@
     <div class="auth-form-panel">
       <div class="auth-card">
         <img src="logo.png" alt="FinanceSmart" class="auth-logo" />
-        <h2>Đăng nhập FinanceSmart Hub</h2>
-        <p class="auth-subtitle">Truy cập toàn bộ phân hệ tài chính của doanh nghiệp bạn</p>
+        <h2 data-i18n="loginTitle">Đăng nhập FinanceSmart Hub</h2>
+        <p class="auth-subtitle" data-i18n="loginSubtitle">Truy cập toàn bộ phân hệ tài chính của doanh nghiệp bạn</p>
         <form id="login-form">
           <div class="form-group">
-            <label for="email">Email công ty</label>
+            <label for="email" data-i18n="emailLabel">Email công ty</label>
             <input type="email" id="email" placeholder="name@company.com" required />
           </div>
           <div class="form-group">
-            <label for="password">Mật khẩu</label>
+            <label for="password" data-i18n="passwordLabel">Mật khẩu</label>
             <input type="password" id="password" placeholder="••••••••" required />
           </div>
           <div id="login-error" class="error-msg hidden"></div>
-          <button type="submit" class="btn-primary full-width" id="btn-login">Đăng nhập</button>
+          <button type="submit" class="btn-primary full-width" id="btn-login" data-i18n="loginBtn">Đăng nhập</button>
         </form>
         <div class="auth-footer">
-          Cần hỗ trợ? <a href="mailto:support@financesmart-money.com">support@financesmart-money.com</a>
+          <span data-i18n="needHelp">Cần hỗ trợ?</span> <a href="mailto:support@financesmart-money.com">support@financesmart-money.com</a>
         </div>
       </div>
     </div>
@@ -85,18 +85,22 @@
         <div class="brand-divider"></div>
         <div class="brand-tag">
           <strong>HUB</strong>
-          <span>TRUNG TÂM PHÂN HỆ</span>
+          <span data-i18n="hubSub">TRUNG TÂM PHÂN HỆ</span>
         </div>
         <nav class="topnav">
-          <a href="#" class="active">Trang chủ</a>
-          <a href="#footer-support">Hỗ trợ 24/7</a>
+          <a href="#" class="active" data-i18n="navHome">Trang chủ</a>
+          <a href="#footer-support" data-i18n="navSupport">Hỗ trợ 24/7</a>
         </nav>
       </div>
 
       <div class="topbar-right">
         <select id="lang-select" class="lang-select" title="Ngôn ngữ">
-          <option value="vi">🇻🇳 VI</option>
-          <option value="en">🇺🇸 EN</option>
+          <option value="vi">🇻🇳 Tiếng Việt</option>
+          <option value="en">🇺🇸 English</option>
+          <option value="zh">🇨🇳 中文</option>
+          <option value="ja">🇯🇵 日本語</option>
+          <option value="ko">🇰🇷 한국어</option>
+          <option value="th">🇹🇭 ไทย</option>
         </select>
 
         <div class="user-badge">
@@ -107,7 +111,7 @@
           </div>
         </div>
 
-        <button id="btn-logout" class="btn-logout">Đăng xuất</button>
+        <button id="btn-logout" class="btn-logout" data-i18n="logoutBtn">Đăng xuất</button>
       </div>
     </header>
 
@@ -116,9 +120,12 @@
       <!-- Hero Banner -->
       <section class="hero-banner">
         <div class="hero-left">
-          <h1>Chào mừng trở lại, <span id="banner-company-name">Doanh nghiệp</span> 👋</h1>
+          <h1><span data-i18n="welcomeBack">Chào mừng trở lại,</span> <span id="banner-company-name">Doanh nghiệp</span> 👋</h1>
           <div class="hero-meta">
-            <span>Hệ sinh thái FinanceSmart • Đã kích hoạt <strong id="active-count">0</strong> / 6 phân hệ</span>
+            <span>
+              <span data-i18n="ecoActivated">Hệ sinh thái FinanceSmart • Đã kích hoạt</span>
+              <strong id="active-count">0</strong> / 6 <span data-i18n="modulesUnit">phân hệ</span>
+            </span>
             <div class="progress-wrap">
               <div class="progress-bar">
                 <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
@@ -130,7 +137,7 @@
 
         <div class="hero-right">
           <div class="plan-pill">
-            Mã KH: <strong id="company-code">FS-0001</strong> • Gói: <strong id="company-plan">Enterprise</strong>
+            <span data-i18n="customerCode">Mã KH:</span> <strong id="company-code">FS-0001</strong> • <span data-i18n="planLabel">Gói:</span> <strong id="company-plan">Enterprise</strong>
           </div>
         </div>
       </section>
@@ -145,14 +152,14 @@
     <footer class="footer-banner" id="footer-support">
       <div class="footer-inner">
         <div class="footer-cta-text">
-          <h3>Bạn muốn mở rộng quy mô doanh nghiệp?</h3>
-          <p>Nâng cấp thêm phân hệ ngay hôm nay để đồng bộ dữ liệu toàn diện.</p>
+          <h3 data-i18n="footerTitle">Bạn muốn mở rộng quy mô doanh nghiệp?</h3>
+          <p data-i18n="footerDesc">Nâng cấp thêm phân hệ ngay hôm nay để đồng bộ dữ liệu toàn diện.</p>
         </div>
         <div class="footer-contacts">
           <span>📞 Hotline/Zalo: <strong>0877 787 6441</strong></span>
           <span>✉️ Email: <strong>support@financesmart-money.com</strong></span>
         </div>
-        <button class="btn-cta" onclick="openUpgradeModal('Mở rộng gói FinanceSmart')">YÊU CẦU TƯ VẤN NGAY 🚀</button>
+        <button class="btn-cta" onclick="openUpgradeModal('Mở rộng gói FinanceSmart')" data-i18n="footerCta">YÊU CẦU TƯ VẤN NGAY 🚀</button>
       </div>
     </footer>
   </div>
@@ -163,14 +170,14 @@
       <button class="modal-close" onclick="closeUpgradeModal()">&times;</button>
       <div class="modal-icon">🔒</div>
       <h3 id="modal-module-name">Kích hoạt phân hệ</h3>
-      <p id="modal-module-desc">Doanh nghiệp của bạn chưa kích hoạt phân hệ này. Vui lòng liên hệ đội ngũ FinanceSmart để được tư vấn và mở quyền truy cập.</p>
+      <p id="modal-module-desc" data-i18n="modalDesc">Doanh nghiệp của bạn chưa kích hoạt phân hệ này. Vui lòng liên hệ đội ngũ FinanceSmart để được tư vấn và mở quyền truy cập.</p>
       <div class="modal-contact-card">
         <div><strong>Hotline / Zalo:</strong> <a href="tel:08777876441">0877 787 6441</a></div>
-        <div><strong>Email hỗ trợ:</strong> <a href="mailto:support@financesmart-money.com">support@financesmart-money.com</a></div>
+        <div><strong data-i18n="modalEmailLabel">Email hỗ trợ:</strong> <a href="mailto:support@financesmart-money.com">support@financesmart-money.com</a></div>
       </div>
       <div class="modal-actions">
-        <button class="btn-secondary" onclick="closeUpgradeModal()">Đóng</button>
-        <a href="https://zalo.me/08777876441" target="_blank" class="btn-primary">Chat Zalo Tư Vấn</a>
+        <button class="btn-secondary" onclick="closeUpgradeModal()" data-i18n="modalClose">Đóng</button>
+        <a href="https://zalo.me/08777876441" target="_blank" class="btn-primary" data-i18n="modalZalo">Chat Zalo Tư Vấn</a>
       </div>
     </div>
   </div>
