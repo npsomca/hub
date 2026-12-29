@@ -127,13 +127,25 @@ body {
   z-index: 50;
 }
 .topbar-left { display: flex; align-items: center; gap: 18px; }
+/* Khung cắt bớt khoảng thừa trong suốt quanh logo */
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  overflow: visible;
+}
+
 .brand-logo {
   height: 46px;
   width: auto;
-  max-width: 240px;
+  max-width: none;
   object-fit: contain;
   display: block;
+  transform: scale(2.1);       /* Phóng to phần lõi logo lên 2.1 lần */
+  transform-origin: left center;
+  margin-right: 90px;          /* Đẩy vạch ngăn cách & chữ HUB ra để không bị đè */
 }
+
 .brand-divider { width: 1px; height: 28px; background: var(--border); }
 .brand-tag { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-tag strong { font-size: 13px; color: var(--navy); letter-spacing: 0.5px; }
