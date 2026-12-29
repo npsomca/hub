@@ -124,7 +124,7 @@ async function loadHubData(user) {
     if (profile?.company_id) {
       const { data: company } = await supabaseClient
         .from('companies')
-        .select('name, code, enabled_modules')
+        .select('name, enabled_modules')
         .eq('id', profile.company_id)
         .single();
 
