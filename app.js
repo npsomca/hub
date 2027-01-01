@@ -47,6 +47,10 @@ const I18N = {
         desc: 'Quản lý công nợ phải trả & trích xuất hóa đơn PDF thông minh.',
         tags: ['Hóa đơn đầu vào', 'Phê duyệt chi', 'Aging Report']
       },
+      cashflowsmart: {
+        desc: 'Tiền vào, tiền ra, tiền kẹt — Rõ trong 3 giây từ AR/AP/Legal.',
+        tags: ['Tức thời 7 ngày', 'Dự báo 30 ngày', 'Cảnh báo thiếu hụt']
+      },
       customersmart: {
         desc: 'Chấm điểm rủi ro tín dụng & lưu trữ hồ sơ pháp lý khách hàng.',
         tags: ['Điểm tín dụng', 'Tra cứu pháp lý', 'Cảnh báo rủi ro']
@@ -111,6 +115,10 @@ const I18N = {
       apsmart: {
         desc: 'Accounts payable tracking & smart PDF invoice extraction.',
         tags: ['Vendor Bills', 'Payment Approval', 'Aging Report']
+      },
+      cashflowsmart: {
+        desc: 'Cash in, cash out, frozen cash — Clear in 3 seconds from AR/AP/Legal.',
+        tags: ['Live 7 Days', '30-Day Forecast', 'Shortfall Alerts']
       },
       customersmart: {
         desc: 'Credit risk scoring & customer legal document archive.',
@@ -177,6 +185,10 @@ const I18N = {
         desc: '应付账款管理及智能 PDF 发票提取。',
         tags: ['进项发票', '付款审批', '账龄报告']
       },
+      cashflowsmart: {
+        desc: '流入、流出、冻结资金 — 自动汇总 AR/AP/Legal，3秒看清。',
+        tags: ['实时7天', '30天预测', '缺口预警']
+      },
       customersmart: {
         desc: '信用风险评分及客户法务档案管理。',
         tags: ['信用评分', '法务查询', '风险预警']
@@ -241,6 +253,10 @@ const I18N = {
       apsmart: {
         desc: '買掛金管理およびPDF請求書の自動読み取り。',
         tags: ['仕入請求書', '支払承認', 'エイジング分析']
+      },
+      cashflowsmart: {
+        desc: '入金・出金・滞留資金をAR/AP/Legalから自動連携し3秒で把握。',
+        tags: ['リアルタイム7日', '30日予測', '不足警告']
       },
       customersmart: {
         desc: '与信リスク評価および顧客法務書類の保管。',
@@ -307,6 +323,10 @@ const I18N = {
         desc: '매입채무 관리 및 스마트 PDF 송장 추출.',
         tags: ['매입 송장', '지급 승인', '에이징 리포트']
       },
+      cashflowsmart: {
+        desc: '유입, 유출, 묶인 자금 — AR/AP/Legal 연동으로 3초 만에 확인.',
+        tags: ['실시간 7일', '30일 예측', '부족 경고']
+      },
       customersmart: {
         desc: '신용 위험 평가 및 고객 법무 서류 보관.',
         tags: ['신용 점수', '법무 조회', '위험 알림']
@@ -372,6 +392,10 @@ const I18N = {
         desc: 'จัดการเจ้าหนี้การค้าและดึงข้อมูลใบแจ้งหนี้ PDF อัจฉริยะ',
         tags: ['บิลซื้อ', 'อนุมัติจ่าย', 'รายงานอายุหนี้']
       },
+      cashflowsmart: {
+        desc: 'เงินเข้า เงินออก เงินค้าง — ชัดเจนใน 3 วินาทีจาก AR/AP/Legal',
+        tags: ['เรียลไทม์ 7 วัน', 'คาดการณ์ 30 วัน', 'เตือนขาดสภาพคล่อง']
+      },
       customersmart: {
         desc: 'ประเมินความเสี่ยงเครดิตและจัดเก็บเอกสารกฎหมายลูกค้า',
         tags: ['คะแนนเครดิต', 'ตรวจกฎหมาย', 'แจ้งเตือนความเสี่ยง']
@@ -416,10 +440,11 @@ function applyLanguage(lang) {
   renderModules(lastEnabledModules);
 }
 
-// Danh sách 6 phân hệ trong hệ sinh thái FinanceSmart
+// Danh sách 7 phân hệ trong hệ sinh thái FinanceSmart (bao gồm CashflowSmart)
 const ALL_MODULES = [
   { code: 'arsmart', name: 'ARSmart', icon: '📈', color: '#0284C7' },
   { code: 'apsmart', name: 'APSmart', icon: '🧾', color: '#0D9488' },
+  { code: 'cashflowsmart', name: 'CashflowSmart', icon: '💧', color: '#0EA5E9', fallbackUrl: 'https://cashflow.financesmart-money.com' },
   { code: 'customersmart', name: 'CustomerSmart', icon: '🛡️', color: '#4F46E5' },
   { code: 'inventorysmart', name: 'InventorySmart', icon: '📦', color: '#D97706' },
   { code: 'rebatesmart', name: 'RebateSmart', icon: '🎯', color: '#7C3AED' },
@@ -489,6 +514,21 @@ document.getElementById('btn-logout').addEventListener('click', async () => {
   showLogin();
 });
 
+// Kiểm tra xem phân hệ có được mở khóa không
+function isModuleUnlocked(code, enabledModules) {
+  if (code === 'cashflowsmart') {
+    // Quà tặng hệ sinh thái: tự động mở nếu có cashflowsmart/cashflow hoặc bất kỳ phân hệ AR/AP/Legal nào
+    return (
+      enabledModules.includes('cashflowsmart') ||
+      enabledModules.includes('cashflow') ||
+      enabledModules.includes('arsmart') ||
+      enabledModules.includes('apsmart') ||
+      enabledModules.includes('legalsmart')
+    );
+  }
+  return enabledModules.includes(code);
+}
+
 // Lấy thông tin công ty & danh sách phân hệ đã mua từ Supabase
 async function loadHubData(user) {
   showHub();
@@ -531,26 +571,26 @@ async function loadHubData(user) {
   document.getElementById('company-code').textContent = companyCode;
   document.getElementById('user-avatar').textContent = companyName.slice(0, 2).toUpperCase();
 
-  const activeCount = ALL_MODULES.filter(m => enabledModules.includes(m.code)).length;
+  const activeCount = ALL_MODULES.filter(m => isModuleUnlocked(m.code, enabledModules)).length;
   const pct = Math.round((activeCount / ALL_MODULES.length) * 100);
   document.getElementById('active-count').textContent = activeCount;
   document.getElementById('progress-fill').style.width = `${pct}%`;
   document.getElementById('progress-pct').textContent = `${pct}%`;
   document.getElementById('company-plan').textContent =
-    activeCount === 6 ? 'Full Suite' : activeCount >= 3 ? 'Growth' : 'Core';
+    activeCount === ALL_MODULES.length ? 'Full Suite' : activeCount >= 3 ? 'Growth' : 'Core';
 
   applyLanguage(currentLang);
 }
 
-// Render 6 thẻ phân hệ (Sáng / Mờ) theo ngôn ngữ đang chọn
+// Render các thẻ phân hệ (Sáng / Mờ) theo ngôn ngữ đang chọn
 function renderModules(enabledModules) {
   const grid = document.getElementById('modules-grid');
   if (!grid) return;
   const dict = I18N[currentLang];
 
   grid.innerHTML = ALL_MODULES.map(mod => {
-    const isUnlocked = enabledModules.includes(mod.code);
-    const url = MODULE_URLS[mod.code] || '#';
+    const isUnlocked = isModuleUnlocked(mod.code, enabledModules);
+    const url = (typeof MODULE_URLS !== 'undefined' && MODULE_URLS[mod.code]) || mod.fallbackUrl || '#';
     const cardStyle = isUnlocked ? `border-color: ${mod.color}55;` : '';
     const iconBg = isUnlocked ? mod.color : '#CBD5E1';
     const btnStyle = isUnlocked ? `background: ${mod.color};` : '';
