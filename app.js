@@ -66,6 +66,10 @@ const I18N = {
       legalsmart: {
         desc: 'Theo dõi hồ sơ khởi kiện, sơ thẩm, phúc thẩm & thi hành án.',
         tags: ['Tiến độ vụ kiện', 'Lưu trữ hồ sơ', 'Cảnh báo thời hạn']
+      },
+      documentsmart: {
+        desc: 'Kho lưu trữ công văn, khiếu nại, bán hàng, Marketing & văn bản luật theo phòng ban.',
+        tags: ['Theo phòng ban', 'Lưu trữ R2', 'Tra cứu nhanh']
       }
     }
   },
@@ -135,6 +139,10 @@ const I18N = {
       legalsmart: {
         desc: 'Track lawsuits, first instance, appeals & debt enforcement.',
         tags: ['Case Progress', 'Doc Vault', 'Deadline Alerts']
+      },
+      documentsmart: {
+        desc: 'Archive dispatches, complaints, sales, marketing & legal docs by department.',
+        tags: ['By Department', 'R2 Storage', 'Fast Search']
       }
     }
   },
@@ -204,6 +212,10 @@ const I18N = {
       legalsmart: {
         desc: '案件跟踪：一审、二审及强制执行管理。',
         tags: ['案件进度', '档案库', '时效预警']
+      },
+      documentsmart: {
+        desc: '按部门集中管理公文、投诉、销售、市场及法律法规文档。',
+        tags: ['按部门', 'R2 存储', '快速检索']
       }
     }
   },
@@ -273,6 +285,10 @@ const I18N = {
       legalsmart: {
         desc: '訴訟案件、第一審・控訴審・強制執行の進捗管理。',
         tags: ['案件進捗', '書類保管', '期限アラート']
+      },
+      documentsmart: {
+        desc: '部署別の公文書・クレーム・営業・販促・法令文書アーカイブ。',
+        tags: ['部署別管理', 'R2 保管', '高速検索']
       }
     }
   },
@@ -342,6 +358,10 @@ const I18N = {
       legalsmart: {
         desc: '소송 사건, 1심, 항소심 및 강제집행 진행 현황 관리.',
         tags: ['사건 진행', '서류 보관함', '기한 알림']
+      },
+      documentsmart: {
+        desc: '부서별 공문, 클레임, 영업, 마케팅 및 법률 문서 통합 보관함.',
+        tags: ['부서별 관리', 'R2 저장소', '빠른 검색']
       }
     }
   },
@@ -411,6 +431,10 @@ const I18N = {
       legalsmart: {
         desc: 'ติดตามคดีฟ้องร้อง ศาลชั้นต้น ศาลอุทธรณ์ และการบังคับคดี',
         tags: ['ความคืบหน้าคดี', 'คลังเอกสาร', 'เตือนกำหนดเวลา']
+      },
+      documentsmart: {
+        desc: 'คลังเอกสารกลางสำหรับหนังสือราชการ ข้อร้องเรียน การขาย การตลาด และกฎหมายแยกตามแผนก',
+        tags: ['แยกตามแผนก', 'เก็บไฟล์ R2', 'ค้นหาไว']
       }
     }
   }
@@ -440,7 +464,7 @@ function applyLanguage(lang) {
   renderModules(lastEnabledModules);
 }
 
-// Danh sách 7 phân hệ trong hệ sinh thái FinanceSmart (bao gồm CashflowSmart)
+// Danh sách 8 phân hệ trong hệ sinh thái FinanceSmart (bao gồm CashflowSmart & DocumentSmart)
 const ALL_MODULES = [
   { code: 'arsmart', name: 'ARSmart', icon: '📈', color: '#0284C7' },
   { code: 'apsmart', name: 'APSmart', icon: '🧾', color: '#0D9488' },
@@ -448,7 +472,8 @@ const ALL_MODULES = [
   { code: 'customersmart', name: 'CustomerSmart', icon: '🛡️', color: '#4F46E5' },
   { code: 'inventorysmart', name: 'InventorySmart', icon: '📦', color: '#D97706' },
   { code: 'rebatesmart', name: 'RebateSmart', icon: '🎯', color: '#7C3AED' },
-  { code: 'legalsmart', name: 'LegalSmart', icon: '⚖️', color: '#DC2626' }
+  { code: 'legalsmart', name: 'LegalSmart', icon: '⚖️', color: '#DC2626' },
+  { code: 'documentsmart', name: 'DocumentSmart', icon: '📁', color: '#2563EB', fallbackUrl: 'https://doc.financesmart-money.com' }
 ];
 
 const loginScreen = document.getElementById('login-screen');
@@ -524,6 +549,12 @@ function isModuleUnlocked(code, enabledModules) {
       enabledModules.includes('arsmart') ||
       enabledModules.includes('apsmart') ||
       enabledModules.includes('legalsmart')
+    );
+  }
+  if (code === 'documentsmart') {
+    return (
+      enabledModules.includes('documentsmart') ||
+      enabledModules.includes('document')
     );
   }
   return enabledModules.includes(code);
